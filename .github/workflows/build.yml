@@ -31,7 +31,11 @@ jobs:
         run: gradle assembleDebug
 
       - name: Check APK size
-        run: ls -lh app/build/outputs/apk/debug/
+        - name: Inspect APK
+          run: |
+            unzip -l app/build/outputs/apk/debug/app-debug.apk
+            file app/build/outputs/apk/debug/app-debug.apk      
+  run: ls -lh app/build/outputs/apk/debug/
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
