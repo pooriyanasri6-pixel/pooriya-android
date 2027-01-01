@@ -27,7 +27,7 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient());
         setContentView(webView);
 
-        webView.loadUrl("https://YOUR-DOMAIN.example");
+webView.loadUrl("http://127.0.0.1:5000");
     }
 
     @Override
