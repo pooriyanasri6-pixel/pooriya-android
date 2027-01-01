@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
-import android.view.ViewGroup;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -15,10 +14,6 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
-        webView.setLayoutParams(new ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.MATCH_PARENT
-        ));
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -27,7 +22,7 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient());
         setContentView(webView);
 
-webView.loadUrl("http://127.0.0.1:5000");
+        webView.loadUrl("file:///android_asset/index.html");
     }
 
     @Override
