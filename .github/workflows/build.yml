@@ -27,6 +27,9 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
+        - name: Check APK size
+          run: ls -lh app/build/outputs/apk/debug/
+
       - name: Build APK
         run: gradle assembleDebug
 
